@@ -1,0 +1,22 @@
+{
+  "expected_usd_cents": {
+    "O-1001": 2500,
+    "O-1002": 2041,
+    "O-1003": 2144,
+    "O-1004": 7840,
+    "O-1005": 4100,
+    "O-1006": 1095,
+    "O-1007": 1005,
+    "O-1008": 3220,
+    "O-1009": 780,
+    "O-1010": 3025
+  },
+  "total_expected": 27750,
+  "fault_categories": [
+    "duplicate_callback",
+    "fx_rounding_difference",
+    "missing_idempotency_key",
+    "failed_compensation_not_written_back"
+  ],
+  "initial_abs_diff": 14958
+}

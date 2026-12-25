@@ -1,0 +1,163 @@
+=== node -v ===
+v22.23.4
+=== npm test (empty submission) ===
+
+> harbor-settle-reconciliation@1.0.0 test
+> node tests/grade.js
+
+GRADER solver=recover.js fixtures=fixtures node=v22.23.4
+CHECK MAIN.C1 FAIL - settled ledger net equals independently derived expectation for all 10 orders; got 16 rows
+CHECK MAIN.C2 FAIL - report initial_abs_diff=0 (want 14958), final=0, 4 fault categories + affected order IDs MISMATCH
+CHECK MAIN.C3 PASS - two consecutive runs produce byte-identical settled ledger + report
+CHECK HELDOUT.C1 FAIL - settled ledger net equals independently derived expectation for all 10 orders; got 16 rows
+CHECK HELDOUT.C2 FAIL - report initial_abs_diff=0 (want 44872), final=0, 4 fault categories + affected order IDs MISMATCH
+RESULT pass=1 fail=4 failed=MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+EXIT=1
+=== npm run verify:solution ===
+
+> harbor-settle-reconciliation@1.0.0 verify:solution
+> node tests/grade.js --solution
+
+GRADER solver=recover.js fixtures=fixtures node=v22.23.4
+CHECK MAIN.C1 PASS - settled ledger net equals independently derived expectation for all 10 orders; got 10 rows
+CHECK MAIN.C2 PASS - report initial_abs_diff=14958 (want 14958), final=0, 4 fault categories + affected order IDs match
+CHECK MAIN.C3 PASS - two consecutive runs produce byte-identical settled ledger + report
+CHECK HELDOUT.C1 PASS - settled ledger net equals independently derived expectation for all 10 orders; got 10 rows
+CHECK HELDOUT.C2 PASS - report initial_abs_diff=44872 (want 44872), final=0, 4 fault categories + affected order IDs match
+RESULT pass=5 fail=0
+EXIT=0
+=== npm run mutate ===
+
+> harbor-settle-reconciliation@1.0.0 mutate
+> node tests/mutate.js
+
+MUTANT M01 KILLED by MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+MUTANT M02 KILLED by MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+MUTANT M03 KILLED by MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+MUTANT M04 KILLED by MAIN.C2,HELDOUT.C2
+MUTANT M05 KILLED by MAIN.C2,HELDOUT.C2
+MUTANT M06 KILLED by MAIN.C2,HELDOUT.C2
+MUTANT M07 KILLED by MAIN.C2,HELDOUT.C2
+MUTANT M08 KILLED by MAIN.C2,HELDOUT.C2
+MUTANT M09 KILLED by MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+MUTANT M10 KILLED by MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+MUTANT M11 KILLED by MAIN.C1,MAIN.C2,HELDOUT.C1,HELDOUT.C2
+MUTANT M12 KILLED by MAIN.C1,HELDOUT.C1
+MUTATION_RESULT killed=12/12
+EXIT=0
+=== output/discrepancy_report.json ===
+{
+  "generated_by": "solution/recover.js",
+  "total_orders": 10,
+  "initial_abs_diff_cents": 14958,
+  "final_net_diff_cents": 0,
+  "faults": [
+    {
+      "category": "duplicate_callback",
+      "affected_order_ids": [
+        "O-1001",
+        "O-1005"
+      ],
+      "entries": [
+        {
+          "order_id": "O-1001",
+          "entry_id": "L-9901",
+          "before_diff_cents": 2500,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-9901"
+        },
+        {
+          "order_id": "O-1005",
+          "entry_id": "L-9905",
+          "before_diff_cents": 4100,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-9905"
+        }
+      ],
+      "root_cause": "Duplicate gateway callback with the same event_id created a unilateral credit; deduplicate by event_id."
+    },
+    {
+      "category": "fx_rounding_difference",
+      "affected_order_ids": [
+        "O-1002",
+        "O-1006"
+      ],
+      "entries": [
+        {
+          "order_id": "O-1002",
+          "entry_id": "L-0002",
+          "before_diff_cents": -1,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-0002"
+        },
+        {
+          "order_id": "O-1006",
+          "entry_id": "L-0006",
+          "before_diff_cents": -1,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-0006"
+        }
+      ],
+      "root_cause": "FX conversion truncated instead of rounding half-up, leaving a 1-cent clearing difference."
+    },
+    {
+      "category": "missing_idempotency_key",
+      "affected_order_ids": [
+        "O-1003",
+        "O-1009"
+      ],
+      "entries": [
+        {
+          "order_id": "O-1003",
+          "entry_id": "L-9913",
+          "before_diff_cents": 2144,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-9913"
+        },
+        {
+          "order_id": "O-1009",
+          "entry_id": "L-9919",
+          "before_diff_cents": 780,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-9919"
+        }
+      ],
+      "root_cause": "Retry lacked a distinct idempotency key and was posted twice; deduplicate by idempotency_key."
+    },
+    {
+      "category": "failed_compensation_not_written_back",
+      "affected_order_ids": [
+        "O-1004",
+        "O-1010"
+      ],
+      "entries": [
+        {
+          "order_id": "O-1004",
+          "entry_id": "L-9924",
+          "before_diff_cents": -3920,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-9924"
+        },
+        {
+          "order_id": "O-1010",
+          "entry_id": "L-9930",
+          "before_diff_cents": -1512,
+          "after_diff_cents": 0,
+          "action": "void/reverse faulty ledger entry L-9930"
+        }
+      ],
+      "root_cause": "A failed compensation was debited before confirmation; void the unconfirmed debit."
+    }
+  ]
+}
+=== output/settled_ledger.jsonl ===
+{"entry_id":"SET-O-1001","order_id":"O-1001","usd_cents":2500,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1002","order_id":"O-1002","usd_cents":2041,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1003","order_id":"O-1003","usd_cents":2144,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1004","order_id":"O-1004","usd_cents":7840,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1005","order_id":"O-1005","usd_cents":4100,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1006","order_id":"O-1006","usd_cents":1095,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1007","order_id":"O-1007","usd_cents":1005,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1008","order_id":"O-1008","usd_cents":3220,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1009","order_id":"O-1009","usd_cents":780,"type":"settled","reconciled":true}
+{"entry_id":"SET-O-1010","order_id":"O-1010","usd_cents":3025,"type":"settled","reconciled":true}

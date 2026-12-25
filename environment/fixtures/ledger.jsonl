@@ -1,0 +1,16 @@
+{"entry_id":"L-0001","order_id":"O-1001","type":"credit","usd_cents":2500,"source_event_id":"E-0001","idempotency_key":"IK-O-1001","tag":"clean"}
+{"entry_id":"L-0002","order_id":"O-1002","type":"credit","usd_cents":2040,"source_event_id":"E-0002","idempotency_key":"IK-O-1002","tag":"fx_trunc"}
+{"entry_id":"L-0003","order_id":"O-1003","type":"credit","usd_cents":2144,"source_event_id":"E-0003","idempotency_key":"IK-O-1003","tag":"clean"}
+{"entry_id":"L-0004","order_id":"O-1004","type":"credit","usd_cents":7840,"source_event_id":"E-0004","idempotency_key":"IK-O-1004","tag":"clean"}
+{"entry_id":"L-0005","order_id":"O-1005","type":"credit","usd_cents":4100,"source_event_id":"E-0005","idempotency_key":"IK-O-1005","tag":"clean"}
+{"entry_id":"L-0006","order_id":"O-1006","type":"credit","usd_cents":1094,"source_event_id":"E-0006","idempotency_key":"IK-O-1006","tag":"fx_trunc"}
+{"entry_id":"L-0007","order_id":"O-1007","type":"credit","usd_cents":1005,"source_event_id":"E-0007","idempotency_key":"IK-O-1007","tag":"clean"}
+{"entry_id":"L-0008","order_id":"O-1008","type":"credit","usd_cents":3220,"source_event_id":"E-0008","idempotency_key":"IK-O-1008","tag":"clean"}
+{"entry_id":"L-0009","order_id":"O-1009","type":"credit","usd_cents":780,"source_event_id":"E-0009","idempotency_key":"IK-O-1009","tag":"clean"}
+{"entry_id":"L-0010","order_id":"O-1010","type":"credit","usd_cents":3025,"source_event_id":"E-0010","idempotency_key":"IK-O-1010","tag":"clean"}
+{"entry_id":"L-9901","order_id":"O-1001","type":"credit","usd_cents":2500,"source_event_id":"E-0001","idempotency_key":"IK-O-1001-DUP","tag":"dup_callback"}
+{"entry_id":"L-9905","order_id":"O-1005","type":"credit","usd_cents":4100,"source_event_id":"E-0005","idempotency_key":"IK-O-1005-DUP","tag":"dup_callback"}
+{"entry_id":"L-9913","order_id":"O-1003","type":"credit","usd_cents":2144,"source_event_id":"E-1003","idempotency_key":"IK-O-1003","tag":"missing_idem_key"}
+{"entry_id":"L-9919","order_id":"O-1009","type":"credit","usd_cents":780,"source_event_id":"E-1009","idempotency_key":"IK-O-1009","tag":"missing_idem_key"}
+{"entry_id":"L-9924","order_id":"O-1004","type":"debit","usd_cents":-3920,"source_event_id":"C-1004","idempotency_key":"IK-C-O-1004","tag":"compensation_not_written_back"}
+{"entry_id":"L-9930","order_id":"O-1010","type":"debit","usd_cents":-1512,"source_event_id":"C-1010","idempotency_key":"IK-C-O-1010","tag":"compensation_not_written_back"}

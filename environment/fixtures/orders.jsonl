@@ -1,0 +1,10 @@
+{"order_id":"O-1001","merchant_id":"M-01","currency":"USD","amount":2500}
+{"order_id":"O-1002","merchant_id":"M-01","currency":"EUR","amount":1855}
+{"order_id":"O-1003","merchant_id":"M-02","currency":"JPY","amount":3200}
+{"order_id":"O-1004","merchant_id":"M-02","currency":"CNY","amount":5600}
+{"order_id":"O-1005","merchant_id":"M-03","currency":"USD","amount":4100}
+{"order_id":"O-1006","merchant_id":"M-03","currency":"EUR","amount":995}
+{"order_id":"O-1007","merchant_id":"M-01","currency":"JPY","amount":1500}
+{"order_id":"O-1008","merchant_id":"M-03","currency":"CNY","amount":2300}
+{"order_id":"O-1009","merchant_id":"M-02","currency":"USD","amount":780}
+{"order_id":"O-1010","merchant_id":"M-01","currency":"EUR","amount":2750}

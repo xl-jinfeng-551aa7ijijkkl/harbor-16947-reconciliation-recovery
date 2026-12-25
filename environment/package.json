@@ -1,0 +1,14 @@
+{
+  "name": "harbor-settle-reconciliation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harbor task environment: payment clearing reconciliation fault diagnosis and recovery",
+  "scripts": {
+    "test": "node tests/grade.js",
+    "verify:solution": "node tests/grade.js --solution",
+    "mutate": "node tests/mutate.js",
+    "checkpoint": "node tests/checkpoint.js",
+    "recover": "node environment/recover.js"
+  },
+  "engines": { "node": ">=20" }
+}

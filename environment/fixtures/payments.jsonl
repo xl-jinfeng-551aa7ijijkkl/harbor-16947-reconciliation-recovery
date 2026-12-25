@@ -1,0 +1,16 @@
+{"event_id":"E-0001","payment_id":"P-0001","order_id":"O-1001","idempotency_key":"IK-O-1001","type":"capture","status":"succeeded","currency":"USD","amount":2500,"occurred_at":"2026-11-01T08:00:00Z"}
+{"event_id":"E-0002","payment_id":"P-0002","order_id":"O-1002","idempotency_key":"IK-O-1002","type":"capture","status":"succeeded","currency":"EUR","amount":1855,"occurred_at":"2026-11-02T08:00:00Z"}
+{"event_id":"E-0003","payment_id":"P-0003","order_id":"O-1003","idempotency_key":"IK-O-1003","type":"capture","status":"succeeded","currency":"JPY","amount":3200,"occurred_at":"2026-11-03T08:00:00Z"}
+{"event_id":"E-0004","payment_id":"P-0004","order_id":"O-1004","idempotency_key":"IK-O-1004","type":"capture","status":"succeeded","currency":"CNY","amount":5600,"occurred_at":"2026-11-04T08:00:00Z"}
+{"event_id":"E-0005","payment_id":"P-0005","order_id":"O-1005","idempotency_key":"IK-O-1005","type":"capture","status":"succeeded","currency":"USD","amount":4100,"occurred_at":"2026-11-05T08:00:00Z"}
+{"event_id":"E-0006","payment_id":"P-0006","order_id":"O-1006","idempotency_key":"IK-O-1006","type":"capture","status":"succeeded","currency":"EUR","amount":995,"occurred_at":"2026-11-06T08:00:00Z"}
+{"event_id":"E-0007","payment_id":"P-0007","order_id":"O-1007","idempotency_key":"IK-O-1007","type":"capture","status":"succeeded","currency":"JPY","amount":1500,"occurred_at":"2026-11-07T08:00:00Z"}
+{"event_id":"E-0008","payment_id":"P-0008","order_id":"O-1008","idempotency_key":"IK-O-1008","type":"capture","status":"succeeded","currency":"CNY","amount":2300,"occurred_at":"2026-11-08T08:00:00Z"}
+{"event_id":"E-0009","payment_id":"P-0009","order_id":"O-1009","idempotency_key":"IK-O-1009","type":"capture","status":"succeeded","currency":"USD","amount":780,"occurred_at":"2026-11-09T08:00:00Z"}
+{"event_id":"E-0010","payment_id":"P-0010","order_id":"O-1010","idempotency_key":"IK-O-1010","type":"capture","status":"succeeded","currency":"EUR","amount":2750,"occurred_at":"2026-11-10T08:00:00Z"}
+{"event_id":"E-0001","payment_id":"P-9901","order_id":"O-1001","idempotency_key":"IK-O-1001-DUP","type":"capture","status":"succeeded","currency":"USD","amount":2500,"occurred_at":"2026-11-01T08:00:03Z"}
+{"event_id":"E-0005","payment_id":"P-9905","order_id":"O-1005","idempotency_key":"IK-O-1005-DUP","type":"capture","status":"succeeded","currency":"USD","amount":4100,"occurred_at":"2026-11-05T08:00:03Z"}
+{"event_id":"E-1003","payment_id":"P-9903","order_id":"O-1003","idempotency_key":"IK-O-1003","type":"capture","status":"succeeded","currency":"JPY","amount":3200,"occurred_at":"2026-11-03T08:05:00Z"}
+{"event_id":"E-1009","payment_id":"P-9909","order_id":"O-1009","idempotency_key":"IK-O-1009","type":"capture","status":"succeeded","currency":"USD","amount":780,"occurred_at":"2026-11-09T08:05:00Z"}
+{"event_id":"C-1004","payment_id":"CP-O-1004","order_id":"O-1004","idempotency_key":"IK-C-O-1004","type":"compensation","status":"failed","currency":"USD","amount":3920,"occurred_at":"2026-11-04T09:00:00Z"}
+{"event_id":"C-1010","payment_id":"CP-O-1010","order_id":"O-1010","idempotency_key":"IK-C-O-1010","type":"compensation","status":"failed","currency":"USD","amount":1512,"occurred_at":"2026-11-10T09:00:00Z"}
